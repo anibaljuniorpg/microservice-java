@@ -23,7 +23,9 @@ Este projeto foi desenvolvido como parte dos meus estudos de desenvolvimento bac
 
 * Cadastro de eventos
 * Consulta de eventos
+* Consulta dos próximos eventos, em ordem de data
 * Inscrição de participantes em eventos
+* Limite de vagas por evento
 * Pedido de confirmação por e-mail, feito a outro microsserviço
 * Persistência dos dados utilizando H2
 
@@ -92,9 +94,17 @@ Exemplo de resposta:
 ]
 ```
 
+### GET /events/upcoming
+
+Retorna os eventos de hoje em diante, do mais próximo ao mais distante.
+
+```http
+GET /events/upcoming
+```
+
 ### POST /events
 
-Cadastra um novo evento.
+Cadastra um novo evento. A data usa o formato `dd/MM/yyyy`.
 
 ```http
 POST /events
@@ -114,7 +124,7 @@ Exemplo:
 
 ### POST /events/{id}/register
 
-Realiza a inscrição de um participante em um evento.
+Realiza a inscrição de um participante em um evento. Se não houver mais vagas, responde `409 Conflict`.
 
 ```http
 POST /events/{id}/register
@@ -126,6 +136,12 @@ Exemplo:
 {
   "participantEmail": "usuario@email.com"
 }
+```
+
+## Testes
+
+```bash
+./mvnw test
 ```
 
 ## Banco de Dados

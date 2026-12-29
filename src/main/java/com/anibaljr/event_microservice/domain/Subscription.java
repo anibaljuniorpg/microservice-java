@@ -20,5 +20,6 @@ public class Subscription {
 
     public   Subscription(Event event, String participantEmail) {
         this.event = event;
+        this.participantEmail = participantEmail;
     }
 }

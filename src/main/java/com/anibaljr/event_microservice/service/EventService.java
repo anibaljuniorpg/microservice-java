@@ -10,8 +10,9 @@ import com.anibaljr.event_microservice.repository.EventRepository;
 import com.anibaljr.event_microservice.repository.SubscriptionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -31,7 +32,7 @@ public class EventService {
     }
 
     public List<Event> getUpcomingEvents() {
-        return eventRepository.findByDateAfterOrderByDate(LocalDateTime.now());
+        return eventRepository.findByDateGreaterThanEqualOrderByDate(LocalDate.now());
     }
 
     public Event createEvent(EventRequestDTO eventRequest) {
@@ -43,6 +44,7 @@ public class EventService {
         return event.getRegisteredParticipants() >= event.getMaxParticipants();
     }
 
+    @Transactional
     public void registerParticipant(String eventId, String participantEmail) {
         Event event = eventRepository.findById(eventId).orElseThrow(EventNotFoundException::new);
 
@@ -54,6 +56,7 @@ public class EventService {
         subscriptionRepository.save(subscription);
 
         event.setRegisteredParticipants(event.getRegisteredParticipants() + 1);
+        eventRepository.save(event);
 
         EmailRequestDTO emailRequest = new EmailRequestDTO(participantEmail, "Confirmação de Inscrição", "Você foi inscrito no evento com sucesso!");
 

@@ -1,8 +1,11 @@
 package com.anibaljr.event_microservice.domain;
 
 import com.anibaljr.event_microservice.dtos.EventRequestDTO;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.time.LocalDate;
 
 @Entity(name="event")
 @Table(name = "event")
@@ -17,7 +20,8 @@ public class Event {
     private String id;
     private int maxParticipants;
     private int registeredParticipants;
-    private String date;
+    @JsonFormat(pattern = "dd/MM/yyyy")
+    private LocalDate date;
     private String title;
     private String description;
 
