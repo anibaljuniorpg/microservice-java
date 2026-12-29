@@ -11,9 +11,10 @@ Este projeto foi desenvolvido como parte dos meus estudos de desenvolvimento bac
 
 ## Tecnologias
 
-* Java
+* Java 25
 * Spring Boot
 * Spring Data JPA
+* Spring Cloud OpenFeign
 * H2 Database
 * Maven
 * REST API
@@ -22,10 +23,15 @@ Este projeto foi desenvolvido como parte dos meus estudos de desenvolvimento bac
 
 * Cadastro de eventos
 * Consulta de eventos
-* Consulta de eventos futuros
 * Inscrição de participantes em eventos
-* Validação da capacidade máxima de participantes
+* Pedido de confirmação por e-mail, feito a outro microsserviço
 * Persistência dos dados utilizando H2
+
+## Serviço de e-mail
+
+A cada inscrição, este serviço chama o [serviço de e-mail](https://github.com/anibaljuniorpg/email-microservice-java), que envia a confirmação pela AWS SES. A chamada usa o OpenFeign e vai para `http://localhost:8090/api/email/send`.
+
+Para testar as inscrições, deixe o serviço de e-mail rodando. As outras rotas funcionam sem ele.
 
 ## Instalação
 
@@ -86,14 +92,6 @@ Exemplo de resposta:
 ]
 ```
 
-### GET /events/upcoming
-
-Retorna os próximos eventos cadastrados.
-
-```http
-GET /events/upcoming
-```
-
 ### POST /events
 
 Cadastra um novo evento.
@@ -114,12 +112,12 @@ Exemplo:
 }
 ```
 
-### POST /events/{id}
+### POST /events/{id}/register
 
 Realiza a inscrição de um participante em um evento.
 
 ```http
-POST /events/{id}
+POST /events/{id}/register
 ```
 
 Exemplo:
